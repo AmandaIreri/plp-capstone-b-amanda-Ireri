@@ -1,0 +1,11 @@
+KPI,value,definition
+Signups (all),6997.0,Users in the clean users table
+Signups in mature cohorts,5124.0,"Users who signed up by 30 June 2026, so with at least 90 days of history"
+Activation rate (14 days),75.9,Mature signups with at least one successful transaction within 14 days of signup
+Month-3 retention,41.9,Mature signups with at least one successful transaction on days 61 to 90 after signup
+Total value moved (KES),77224530.0,Sum of amounts of successful transactions with a known amount
+Net revenue (KES),1504202.0,"Amount x fee rate by product (Send Money 2%, Pay Bill 1.5%, Buy Goods 1%, Airtime 5%, Withdraw Cash 3%)"
+Median transaction (KES),810.0,Median amount of successful transactions (the mean is pulled up by large payments)
+Transaction success rate,96.4,Share of all transactions with status success
+Blended CAC (KES),339.8,Acquisition spend for mature cohorts divided by their signups
+Revenue per KES spent,0.8,Net revenue from mature cohorts divided by their acquisition spend

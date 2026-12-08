@@ -1,0 +1,112 @@
+{
+ "kpi": {
+  "Signups (all)": 6997.0,
+  "Signups in mature cohorts": 5124.0,
+  "Activation rate (14 days)": 75.85870413739266,
+  "Month-3 retention": 41.88134270101484,
+  "Total value moved (KES)": 77224530.0,
+  "Net revenue (KES)": 1504202.15,
+  "Median transaction (KES)": 810.0,
+  "Transaction success rate": 96.40243187565946,
+  "Blended CAC (KES)": 339.832162373146,
+  "Revenue per KES spent": 0.750319646241314
+ },
+ "channel": [
+  {
+   "channel": "Referral",
+   "signups": 877,
+   "activated": 778,
+   "retained_m3": 576,
+   "tpv": 20001220.0,
+   "revenue": 389813.2,
+   "activation_pct": 88.712,
+   "m3_retention_pct": 65.678,
+   "spend": 266400.0,
+   "cac_kes": 303.763,
+   "revenue_per_signup": 444.485,
+   "revenue_per_kes": 1.463,
+   "cost_per_retained_user": 462.5
+  },
+  {
+   "channel": "Agent",
+   "signups": 1024,
+   "activated": 869,
+   "retained_m3": 581,
+   "tpv": 18629720.0,
+   "revenue": 365587.2,
+   "activation_pct": 84.863,
+   "m3_retention_pct": 56.738,
+   "spend": 515600.0,
+   "cac_kes": 503.516,
+   "revenue_per_signup": 357.019,
+   "revenue_per_kes": 0.709,
+   "cost_per_retained_user": 887.435
+  },
+  {
+   "channel": "Organic",
+   "signups": 1130,
+   "activated": 902,
+   "retained_m3": 486,
+   "tpv": 13883490.0,
+   "revenue": 269351.05,
+   "activation_pct": 79.823,
+   "m3_retention_pct": 43.009,
+   "spend": 112300.0,
+   "cac_kes": 99.381,
+   "revenue_per_signup": 238.364,
+   "revenue_per_kes": 2.398,
+   "cost_per_retained_user": 231.07
+  },
+  {
+   "channel": "Search",
+   "signups": 882,
+   "activated": 636,
+   "retained_m3": 304,
+   "tpv": 8229650.0,
+   "revenue": 159094.3,
+   "activation_pct": 72.109,
+   "m3_retention_pct": 34.467,
+   "spend": 397300.0,
+   "cac_kes": 450.454,
+   "revenue_per_signup": 180.379,
+   "revenue_per_kes": 0.4,
+   "cost_per_retained_user": 1306.908
+  },
+  {
+   "channel": "Paid Social",
+   "signups": 1180,
+   "activated": 682,
+   "retained_m3": 188,
+   "tpv": 5968660.0,
+   "revenue": 117134.05,
+   "activation_pct": 57.797,
+   "m3_retention_pct": 15.932,
+   "spend": 449700.0,
+   "cac_kes": 381.102,
+   "revenue_per_signup": 99.266,
+   "revenue_per_kes": 0.26,
+   "cost_per_retained_user": 2392.021
+  }
+ ],
+ "tests": {
+  "chi2": 643.6672787881932,
+  "dof": 4,
+  "cramers_v": 0.3555034976651959,
+  "diff_pts": 49.74624586900644,
+  "ci_lo": 45.973355321322344,
+  "ci_hi": 53.519136416690536,
+  "early_hi": 64.33397683397683,
+  "early_lo": 26.54750082754055,
+  "early_diff": 37.78647600643629,
+  "early_ci_lo": 35.19150915142573,
+  "early_ci_hi": 40.38144286144685
+ },
+ "scenario": {
+  "shift_pct": 30,
+  "spend_moved": 254100.0,
+  "d_ret_low": 135.13402202629317,
+  "d_ret_high": 270.26804405258633,
+  "d_rev_low": 96562.04142459761,
+  "d_rev_high": 193124.08284919523
+ }
+}

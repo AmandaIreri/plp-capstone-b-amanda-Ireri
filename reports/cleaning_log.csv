@@ -1,0 +1,15 @@
+step,table,issue,dimension,rows_affected,action,justification
+1,users,duplicate user rows,Uniqueness,60,dropped repeats of the same user_id,one row per user is the table grain; exact copies add nothing
+2,users,"channel spelled in several ways (case, hyphen, trailing space)",Consistency,382,mapped to five standard names; missing set to 'Unknown',"channel is the main grouping field, variants split groups"
+3,users,county in upper/lower case; blank values,Consistency / Completeness,601,title-cased; blanks set to 'Unknown',keeps these users in totals instead of silently dropping them
+4,users,signup dates in the future (after the extract date) or unreadable,Validity,12,"set to missing, then estimated from the user's first transaction (step 12); dropped if none",an account cannot be created after the data was extracted
+5,users,phone numbers with a '+' prefix or too short,Validity,25,normalised digits; flagged `phone_valid`; replaced by salted-hash `user_key`; name and phone dropped,personal data is not needed for analysis (Kenya Data Protection Act 2019: data minimisation)
+6,transactions,duplicate transaction rows,Uniqueness,180,kept the first row per txn_id,double-counting would inflate volume and value
+7,transactions,"dates in three formats (YYYY-MM-DD, YYYY/MM/DD, DD/MM/YYYY)",Consistency,1813,parsed each pattern explicitly into one date type,"DD/MM and MM/DD are ambiguous, so each format is parsed by its own pattern"
+8,transactions,product in lower/upper case or with spaces,Consistency,5333,stripped and title-cased,one product must have one label
+9,transactions,"amount blank, 'N/A' or text with thousands commas",Completeness / Validity,1247,removed commas and converted to numbers; unreadable amounts left missing and flagged `amount_missing`,filling in a money value would invent revenue; value KPIs use only known amounts
+10,transactions,"amounts above the KES 250,000 single-transaction limit",Accuracy,12,set to missing and flagged,values over the product limit cannot be real; to be verified at source
+11,transactions,unusually large or small amounts within a product (IQR rule on log amount),Accuracy,373,"flagged `is_outlier_iqr`, kept",plausible spread of real spending; removing would bias value down
+12,users,signup date estimated from first transaction,Validity,9,flagged `signup_estimated`; 3 users with no usable date dropped,keeps real customers; the estimate is an upper bound on signup date
+13,transactions,transactions whose user_id is not in users (orphans),Consistency,35,dropped,"no signup date or channel, so they cannot be attributed"
+14,transactions,transactions dated before the user's signup date (or before launch),Accuracy / Timeliness,697,dropped,a user cannot transact before the account exists; most likely a date-entry error
