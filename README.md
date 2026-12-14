@@ -63,7 +63,7 @@ Run the notebooks **in order**: 01 generates the raw data if it is missing, clea
 
 ## Dashboard / visual report
 
-A two-page visual report with KPI tiles, a trend, breakdowns by channel and a cohort chart is in [`reports/visual_report.pdf`](reports/visual_report.pdf). Live dashboard link: _add Looker Studio link here if you publish one_ (data for it: `reports/tables/`).
+A two-page visual report with KPI tiles, a trend, breakdowns by channel and a cohort chart is in [`reports/visual_report.pdf`](reports/visual_report.pdf).
 
 ## Author
 
